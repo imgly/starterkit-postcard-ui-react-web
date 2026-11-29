@@ -23,8 +23,7 @@ type Step = (typeof ALL_STEPS)[number];
 interface EditorContextType {
   sceneIsLoaded: boolean;
   postcardTemplate:
-    | (typeof POSTCARD_TEMPLATES)[keyof typeof POSTCARD_TEMPLATES]
-    | undefined;
+    (typeof POSTCARD_TEMPLATES)[keyof typeof POSTCARD_TEMPLATES] | undefined;
   postcardTemplateId: string | undefined;
   setPostcardTemplateId: (id: string) => void;
   currentStep: Step;
@@ -110,9 +109,7 @@ export const EditorProvider = ({ children }: { children: React.ReactNode }) => {
     currentStep,
     setCurrentStep
   };
-  return (
-    <EditorContext.Provider value={value}>{children}</EditorContext.Provider>
-  );
+  return <EditorContext value={value}>{children}</EditorContext>;
 };
 
 export const useEditor = () => {

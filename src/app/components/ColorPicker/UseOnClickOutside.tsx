@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 export const useOnClickOutside = (
-  ref: React.RefObject<HTMLElement>,
+  ref: React.RefObject<HTMLElement | null>,
   callback: () => void
 ) => {
   const handleClick = (e: MouseEvent) => {
