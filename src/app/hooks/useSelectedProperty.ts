@@ -49,7 +49,7 @@ export const useProperty = <T extends BlockPropertyValue = BlockPropertyValue>(
   useEffect(() => {
     if (!block) return;
     const blockToSubscribeTo = propertyName.startsWith('fill/')
-      ? engine.block.getFill(block)
+      ? (engine.block.getFill(block) ?? block)
       : block;
     const unsubscribe = engine.event.subscribe(
       [blockToSubscribeTo],
