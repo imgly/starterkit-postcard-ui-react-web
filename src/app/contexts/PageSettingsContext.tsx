@@ -123,11 +123,7 @@ export const PageSettingsProvider = ({
     backGreetingsTextSize,
     setBackGreetingsTextSize
   };
-  return (
-    <PageSettingsContext.Provider value={value}>
-      {children}
-    </PageSettingsContext.Provider>
-  );
+  return <PageSettingsContext value={value}>{children}</PageSettingsContext>;
 };
 
 export const usePageSettings = () => {

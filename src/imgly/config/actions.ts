@@ -115,6 +115,7 @@ export function setupActions(engine: CreativeEngine): void {
       typeface.fonts.find(
         (f) => f.style === 'normal' && f.weight === 'normal'
       ) ?? typeface.fonts[0];
+    if (font == null) return;
     engine.editor.setEditMode('Transform');
     engine.block.findByName(blockName).forEach((blockId) => {
       engine.block.setFont(blockId, font.uri, typeface);
