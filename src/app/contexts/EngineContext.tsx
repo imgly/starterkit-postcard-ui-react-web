@@ -61,11 +61,7 @@ export const EngineProvider = ({
     isLoaded
   };
 
-  return (
-    <EngineContext.Provider value={value}>
-      {engine && children}
-    </EngineContext.Provider>
-  );
+  return <EngineContext value={value}>{engine && children}</EngineContext>;
 };
 
 export const useEngine = () => {
