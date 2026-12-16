@@ -263,24 +263,11 @@ function addColorAsset(
 }
 
 function dedupeKey(color: AssetColor): string {
-  switch (color.colorSpace) {
-    case 'sRGB':
-      return `rgb:${color.r.toFixed(DEDUPE_PRECISION)},${color.g.toFixed(
-        DEDUPE_PRECISION
-      )},${color.b.toFixed(DEDUPE_PRECISION)}`;
-    case 'CMYK':
-      return `cmyk:${color.c.toFixed(DEDUPE_PRECISION)},${color.m.toFixed(
-        DEDUPE_PRECISION
-      )},${color.y.toFixed(DEDUPE_PRECISION)},${color.k.toFixed(
-        DEDUPE_PRECISION
-      )}`;
-    case 'SpotColor':
-      return `spot:${color.name} ${color.externalReference}`;
-    default: {
-      const _exhaustive: never = color;
-      return `unknown:${(_exhaustive as AssetColor).colorSpace}`;
-    }
-  }
+  // This source builds only sRGB colours, so another colour space keys on all of its fields.
+  if (color.colorSpace !== 'sRGB') return JSON.stringify(color);
+  return `rgb:${color.r.toFixed(DEDUPE_PRECISION)},${color.g.toFixed(
+    DEDUPE_PRECISION
+  )},${color.b.toFixed(DEDUPE_PRECISION)}`;
 }
 
 function normalizeGroupFilter(
